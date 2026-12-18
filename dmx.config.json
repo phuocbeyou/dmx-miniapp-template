@@ -1,0 +1,14 @@
+{
+  "app": {
+    "name": "Shop web mẫu",
+    "logo": "logo.png",
+    "description": "Mini App mẫu: xem sản phẩm, điền sẵn tên người nhận, quét mã giảm giá.",
+    "category": "shopping",
+    "homepageUrl": "https://example.com",
+    "privacyUrl": "https://example.com/privacy"
+  },
+  "permissions": [
+    { "scope": "userInfo", "purpose": "Điền sẵn tên người nhận khi đặt mua" },
+    { "scope": "camera", "purpose": "Quét mã QR giảm giá trên tờ rơi" }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "dmx-miniapp-template",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/dmx-bundle.mjs dist",
+    "pack:zip": "node scripts/pack-zip.mjs dist",
+    "release": "pnpm build && pnpm pack:zip",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "check": "node scripts/dmx-bundle.check.mjs"
+  },
+  "dependencies": {
+    "@dmx/mini-sdk": "npm:@super-dmx/mini-sdk@2.1.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-router": "^8.5.4"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "6.0.3",
+    "vite": "^8.4.4"
+  },
+  "packageManager": "pnpm@11.5.0+sha512.dbfcc4f81cf48597afd4bc391ffdf12c11f1a9fb83a395bfa6b0a2d9cc2fd8ffebafdb1ccbd529632153f793904c2615b7f09fe1a345473fd1c35845172a8eb1"
+}

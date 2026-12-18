@@ -1,0 +1,23 @@
+/* `--dmx-*` do super app bơm vào; trên web không có thì dùng giá trị sau dấu phẩy. */
+:root {
+  --primary: var(--dmx-ds-bg-brand-solid, #1e5fd8);
+  color: #16202e;
+  background: #f3f5f9;
+  font: 16px/1.5 Inter, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { padding: 14px 16px; background: var(--primary); }
+header a { color: #fff; font-weight: 700; text-decoration: none; }
+main { max-width: 960px; margin: 0 auto; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); }
+.badge { margin: 0 0 16px; font-size: 14px; color: #51607a; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.card { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 12px; border-radius: 12px; background: #fff; color: inherit; text-decoration: none; }
+.card .name { flex: 1; }
+img { max-width: 100%; height: auto; align-self: center; }
+h1 { margin: 12px 0 4px; font-size: 22px; line-height: 1.3; }
+form { display: grid; gap: 10px; margin-top: 20px; }
+input, button { min-height: 48px; padding: 0 14px; border-radius: 10px; font: inherit; }
+input { border: 1px solid #b9c3d3; background: #fff; }
+button { border: 0; background: var(--primary); color: #fff; font-weight: 600; }
+button.secondary { background: #fff; color: var(--primary); border: 1px solid currentColor; }

@@ -1,0 +1,5 @@
+# Project config only; no local packages are included.
+packages: []
+# Existing lock pins Vite 8.4.4 before its 24-hour release-age window ends; remove after 2026-12-16T11:26:24Z.
+minimumReleaseAgeExclude:
+  - vite@8.4.4
