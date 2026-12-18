@@ -41,6 +41,10 @@ try {
   bad({ app: { name: "x", homepageUrl: "http://a.b" } }, /https/);
   bad({ permissions: [{ scope: "camera", purpose: " " }] }, /purpose/);
   bad({ permissions: [{ scope: "camera", purpose: "a" }, { scope: "camera", purpose: "b" }] }, /trùng/);
+  for (const d of ["http://a.com", "https://A.com", "https://localhost", "https://1.2.3.4", "https://a.com/x", "https://*.a.com"])
+    bad({ networkDomains: [d] }, /networkDomains\[0\]/);
+  bad({ networkDomains: ["https://a.com", "https://a.com"] }, /trùng/);
+  createBundleManifest(dir, { config: { networkDomains: ["https://api.a.com:8443", "https://b.vn"] } });
   console.log("✅ dmx-bundle.check");
 } finally {
   rmSync(dir, { recursive: true, force: true });

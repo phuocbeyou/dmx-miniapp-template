@@ -19,7 +19,7 @@ const LIMITS = { name: 100, description: 1000, category: 50, homepageUrl: 2048, 
 const sha256 = (data) => createHash("sha256").update(data).digest("hex");
 
 /** Kiểm `dmx.config.json` theo đúng luật nền tảng áp khi nhận gói; sai thì ném lỗi trước khi đóng gói. */
-export function checkConfig({ app, permissions } = {}, files) {
+export function checkConfig({ app, permissions, networkDomains } = {}, files) {
   const errors = [];
   if (app !== undefined) {
     if (typeof app !== "object" || app === null || Array.isArray(app)) errors.push("app phải là object");
@@ -53,10 +53,20 @@ export function checkConfig({ app, permissions } = {}, files) {
       });
     }
   }
+  if (networkDomains !== undefined) {
+    // Luật của nền tảng + CSP host: https://host[:port] chữ thường, có dấu chấm, không IP; tối đa 20.
+    if (!Array.isArray(networkDomains) || networkDomains.length > 20) errors.push("networkDomains phải là mảng, tối đa 20 domain");
+    else
+      networkDomains.forEach((d, i) => {
+        if (typeof d !== "string" || !/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)+(:[1-9][0-9]{0,4})?$/.test(d) || /\.[0-9]+(:|$)/.test(d))
+          errors.push(`networkDomains[${i}]: chỉ nhận https://host[:port] chữ thường, không path, không IP`);
+        else if (networkDomains.indexOf(d) !== i) errors.push(`networkDomains[${i}]: trùng "${d}"`);
+      });
+  }
   if (errors.length) throw new Error(`dmx.config.json chưa đúng:\n  - ${errors.join("\n  - ")}`);
 }
 
-/** @param {string} dir @param {{ privateKey?: string, minHostSdk?: string, config?: { app?: object, permissions?: object[] } }} [opts] */
+/** @param {string} dir @param {{ privateKey?: string, minHostSdk?: string, config?: { app?: object, permissions?: object[], networkDomains?: string[] } }} [opts] */
 export function createBundleManifest(dir, { privateKey, minHostSdk, config = {} } = {}) {
   rmSync(path.join(dir, NAME), { force: true });
   rmSync(path.join(dir, `${NAME}.sig`), { force: true });
@@ -78,10 +88,10 @@ export function createBundleManifest(dir, { privateKey, minHostSdk, config = {} 
   checkConfig(config, all);
 
   const files = all.map(({ path, sha256 }) => ({ path, sha256 }));
-  const { app, permissions } = config;
+  const { app, permissions, networkDomains } = config;
   // Version = hash nội dung (cả thông tin app và quyền) ⇒ build ra y hệt thì app không tải lại gì.
-  const version = sha256(JSON.stringify([minHostSdk, files, app, permissions])).slice(0, 16);
-  const raw = JSON.stringify({ version, minHostSdk, files, app, permissions }, null, 1);
+  const version = sha256(JSON.stringify([minHostSdk, files, app, permissions, networkDomains])).slice(0, 16);
+  const raw = JSON.stringify({ version, minHostSdk, files, app, permissions, networkDomains }, null, 1);
   writeFileSync(path.join(dir, NAME), raw);
   if (privateKey)
     writeFileSync(path.join(dir, `${NAME}.sig`), createSign("RSA-SHA256").update(raw).sign(privateKey, "base64"));

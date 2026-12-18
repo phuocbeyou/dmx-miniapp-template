@@ -8,7 +8,17 @@
     "privacyUrl": "https://example.com/privacy"
   },
   "permissions": [
-    { "scope": "userInfo", "purpose": "Điền sẵn tên người nhận khi đặt mua" },
-    { "scope": "camera", "purpose": "Quét mã QR giảm giá trên tờ rơi" }
+    {
+      "scope": "userInfo",
+      "purpose": "Điền sẵn tên người nhận khi đặt mua"
+    },
+    {
+      "scope": "camera",
+      "purpose": "Quét mã QR giảm giá trên tờ rơi"
+    }
+  ],
+  "networkDomains": [
+    "https://dummyjson.com",
+    "https://cdn.dummyjson.com"
   ]
 }

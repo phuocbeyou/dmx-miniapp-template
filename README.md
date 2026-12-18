@@ -26,7 +26,8 @@ pnpm check        # tự kiểm script sinh dmx-bundle.json
   "permissions": [
     { "scope": "userInfo", "purpose": "Điền sẵn tên người nhận khi đặt mua" },
     { "scope": "camera", "purpose": "Quét mã QR giảm giá trên tờ rơi" }
-  ]
+  ],
+  "networkDomains": ["https://dummyjson.com", "https://cdn.dummyjson.com"]
 }
 ```
 
@@ -37,6 +38,8 @@ pnpm check        # tự kiểm script sinh dmx-bundle.json
 - **`permissions`** (không bắt buộc): chỉ khai quyền code thật sự gọi, mỗi quyền kèm mục đích rõ ràng (người duyệt và khách đều đọc).
   Khai ở đây là **xin**, không phải được cấp: DMX duyệt từng quyền. Mã quyền: `userInfo`, `phoneNumber`, `userLocation`, `camera`,
   `photoLibrary`, `microphone`, `payment`, `biometric`.
+- **`networkDomains`** (không bắt buộc): domain ngoài mà code gọi API / tải ảnh, dạng `https://host[:port]` chữ thường, không path,
+  không IP, không `localhost`, tối đa 20. Trong app, CSP chặn mọi domain không khai. Vắng khoá = giữ danh sách cũ, `[]` = không gọi domain ngoài nào.
 
 `pnpm build` báo lỗi ngay nếu file này sai luật (thiếu tên, logo không có trong bản build, logo SVG, link không https, quyền trùng,
 thiếu mục đích, khoá gõ sai…), để không phải tải lên mới biết.
